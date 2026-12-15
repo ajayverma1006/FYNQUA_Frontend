@@ -1,0 +1,9 @@
+.template-type-list .template-type-delete {
+  color: var(--color-error);
+  background: var(--color-error-surface);
+  border-color: var(--color-border);
+}
+
+.template-type-list .template-type-delete:hover:not(:disabled) {
+  filter: brightness(0.96);
+}

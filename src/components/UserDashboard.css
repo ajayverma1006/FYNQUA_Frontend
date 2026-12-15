@@ -1,0 +1,52 @@
+.user-dashboard {
+  min-width: 0;
+}
+.dashboard-date {
+  display: grid;
+  gap: 6px;
+  min-width: 180px;
+}
+.dashboard-date label {
+  font-size: var(--typography-font-size-sm);
+  font-weight: var(--typography-font-weight-semibold);
+}
+.dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+}
+.dashboard-metric h2 {
+  font-size: var(--typography-font-size-md);
+  color: var(--muted);
+}
+.dashboard-metric strong {
+  font-size: clamp(22px, 2.5vw, 32px);
+  color: var(--primary);
+  overflow-wrap: anywhere;
+}
+.user-dashboard p {
+  color: var(--muted);
+}
+.dashboard-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.dashboard-chart text {
+  fill: var(--color-text-secondary);
+  font-size: var(--typography-font-size-xs);
+}
+@media (max-width: 700px) {
+  .dashboard-metrics {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .user-dashboard .page-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .dashboard-date {
+    width: 100%;
+    margin-bottom: var(--spacing-lg);
+  }
+}

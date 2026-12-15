@@ -1,0 +1,54 @@
+.app-manager-create-dialog {
+  padding: 16px;
+}
+
+.app-manager-create-dialog .gateway-editor > button:first-child {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: 0 0 16px 16px;
+  padding: 9px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background: var(--color-hover);
+  color: var(--color-primary);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.app-manager-create-dialog .gateway-editor > button:first-child::before {
+  content: '\00d7';
+  font-size: var(--typography-font-size-lg);
+  line-height: 1;
+}
+
+.app-manager-create-dialog .gateway-editor > button:first-child:hover {
+  background: var(--color-selected);
+  border-color: var(--color-primary);
+}
+
+.app-manager-create-dialog .gateway-editor > button:first-child:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.app-manager-create-dialog .gateway-editor > button:first-child:active {
+  background: var(--color-selected);
+}
+
+.app-manager-create-dialog .master-form,
+.app-manager-create-dialog .master-details {
+  clear: both;
+}
+
+.app-manager-create-dialog .master-details > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.app-manager-create-dialog .master-form > button[type='submit'] {
+  margin-top: 24px;
+}

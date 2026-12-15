@@ -1,0 +1,63 @@
+.template-list .template-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.template-list .template-action {
+  border-radius: var(--border-radius-sm);
+  font-size: 0.82rem;
+  min-width: 4.25rem;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  transition:
+    filter 140ms ease,
+    transform 140ms ease;
+}
+
+.template-list .template-action:hover:not(:disabled) {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+.template-list .template-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.template-list .template-action-view {
+  background: var(--color-info-surface);
+  border-color: var(--color-border);
+  color: var(--color-info);
+}
+
+.template-list .template-action-edit {
+  background: var(--color-hover);
+  border-color: var(--color-border);
+  color: var(--color-primary);
+}
+
+.template-list .template-action-delete {
+  background: var(--color-error-surface);
+  border-color: var(--color-border);
+  color: var(--color-error);
+}
+
+.template-list .template-status {
+  border-radius: var(--border-radius-lg);
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: var(--typography-font-weight-bold);
+  padding: 0.25rem 0.6rem;
+}
+
+.template-list .template-status-active {
+  background: var(--color-selected);
+  color: var(--color-primary);
+}
+
+.template-list .template-status-inactive {
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+}
