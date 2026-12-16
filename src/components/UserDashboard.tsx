@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { DataTable } from './DataTable';
 import { ErrorState, Loading } from './Status';
 import './UserDashboard.css';
+import { DashboardGtv } from './GtvSummary';
 import type { DashboardCardPermissions, DashboardCardId } from '../core/dashboardPermissions';
 
 export interface UserDashboardProps {
@@ -49,7 +50,9 @@ export function UserDashboard({ userId, cardPermissions }: UserDashboardProps) {
       if (!parsed.success) throw new Error('The server returned an unexpected dashboard response.');
       return parsed.data;
     },
-    enabled: valid && hasCards,
+    enabled:
+      valid &&
+      Object.entries(cardPermissions).some(([id, enabled]) => id !== 'dashboard-gtv' && enabled),
     retry: false,
   });
   const daily = { ...dashboard, data: dashboard.data?.Daybook ?? [] };
@@ -130,6 +133,7 @@ export function UserDashboard({ userId, cardPermissions }: UserDashboardProps) {
                 </section>
               ))}
           </div>
+          {canView('dashboard-gtv') && <DashboardGtv userId={userId} day={day} />}
           {canView('dashboard-transaction-trend') && (
             <section
               id="dashboard-transaction-trend"

@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { GtvSummary, useGtv } from '../../components/GtvSummary';
 import { DataTable } from '../../components/DataTable';
 import { ErrorState, Loading } from '../../components/Status';
-import { ReportService, type ServiceWiseGTVReportRequest } from '../../services/ReportService';
-import { records, today } from '../Wallet/payinRequests';
+import type { ServiceWiseGTVReportRequest } from '../../services/ReportService';
+import { today } from '../Wallet/payinRequests';
 import '../Masters/MasterDataCrudPage.css';
 import '../Wallet/PayinRequestList.css';
 
@@ -18,19 +18,7 @@ export default function GTVreport() {
   const [from, setFrom] = useState(today);
   const [to, setTo] = useState(today);
   const [filters, setFilters] = useState<ServiceWiseGTVReportRequest>();
-  const report = useQuery({
-    queryKey: ['service-wise-gtv', filters],
-    enabled: !!filters,
-    queryFn: async ({ signal }) => {
-      const response = await ReportService.getServiceWiseGTVReport(filters!, signal);
-      const result = response.Result ?? response;
-      const rows = records(result);
-      if (!rows.length && result && typeof result === 'object' && 'Data' in result) {
-        return records(result.Data);
-      }
-      return rows;
-    },
-  });
+  const report = useGtv(filters);
 
   function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -87,7 +75,14 @@ export default function GTVreport() {
       ) : report.isError ? (
         <ErrorState error={report.error} />
       ) : (
-        report.data && <DataTable name="GTV Report" data={report.data} />
+        report.data && (
+          <>
+            <section className="card">
+              <GtvSummary rows={report.data} />
+            </section>
+            <DataTable name="GTV Report" data={report.data} />
+          </>
+        )
       )}
     </section>
   );

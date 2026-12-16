@@ -19,7 +19,8 @@ it('searches by service and displays the returned report columns', async () => {
   );
   fireEvent.change(screen.getByLabelText('Service ID'), { target: { value: '7' } });
   fireEvent.click(screen.getByText('Search'));
-  expect(await screen.findByText('Recharge')).toBeTruthy();
+  expect((await screen.findAllByText('Recharge')).length).toBe(2);
+  expect(screen.getByText('₹1,234.00', { selector: 'strong' })).toBeTruthy();
   expect(ReportService.getServiceWiseGTVReport).toHaveBeenCalledWith(
     expect.objectContaining({ ServiceId: 7, UserMasterId: null, TxnPlatform: null }),
     expect.any(AbortSignal),

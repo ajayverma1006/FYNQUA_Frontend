@@ -1,5 +1,6 @@
 import { lazy } from 'react';
 export const routeComponents = {
+  '/Dashboard/CashholdingRepost': lazy(() => import('../pages/Reports/CashholdingRepost')),
   '/Dashboard/ServiceLanding': lazy(() => import('../pages/Transactions/ServiceLanding')),
   '/Dashboard/CodePrefix': lazy(() => import('../pages/Configuration/CodePrefixPage')),
   '/Dashboard/CreatePayinRequest': lazy(() => import('../pages/Wallet/CreatePayinRequestPage')),

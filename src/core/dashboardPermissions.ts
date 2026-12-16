@@ -1,4 +1,5 @@
 export const dashboardCards = {
+  'dashboard-gtv': 'GTV summary',
   'dashboard-total-commission': 'Total commission earned',
   'dashboard-total-transactions': 'Total transactions',
   'dashboard-transaction-amount': 'Transaction amount',

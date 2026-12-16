@@ -5,7 +5,9 @@ import { ReportService } from '../services/ReportService';
 import { dashboardCards, type DashboardCardPermissions } from '../core/dashboardPermissions';
 import { UserDashboard } from './UserDashboard';
 
-vi.mock('../services/ReportService', () => ({ ReportService: { adminDashboard: vi.fn() } }));
+vi.mock('../services/ReportService', () => ({
+  ReportService: { adminDashboard: vi.fn(), getServiceWiseGTVReport: vi.fn() },
+}));
 afterEach(() => {
   cleanup();
   vi.resetAllMocks();
@@ -23,7 +25,16 @@ function mount(
     </QueryClientProvider>,
   );
 }
-it('loads all sections from one user-scoped report and reloads when the date changes', async () => {
+it('loads user-scoped reports and reloads when the date changes', async () => {
+  vi.mocked(ReportService.getServiceWiseGTVReport).mockResolvedValue({
+    Result: {
+      Records: [
+        { ServiceName: 'Mobile', GTV: 100 },
+        { ServiceName: 'Mobile', GTV: '300' },
+        { ServiceName: 'Bills', GTV: 600 },
+      ],
+    },
+  });
   vi.mocked(ReportService.adminDashboard).mockResolvedValue({
     Result: {
       Summary: { TotalTransactions: 12, TransactionAmount: 1250, TotalCommissionEarned: 50 },
@@ -34,6 +45,8 @@ it('loads all sections from one user-scoped report and reloads when the date cha
   });
   mount();
   await screen.findByText('TXN-42');
+  expect(await screen.findByText('₹1,000.00')).toBeTruthy();
+  expect(screen.getByText('₹400.00')).toBeTruthy();
   expect(screen.getByText('Bank transfer')).toBeTruthy();
   expect(screen.getByText('₹50.00')).toBeTruthy();
   expect(screen.getByRole('img').getAttribute('aria-labelledby')).toBeTruthy();
@@ -43,6 +56,16 @@ it('loads all sections from one user-scoped report and reloads when the date cha
     expect.any(AbortSignal),
   );
   fireEvent.change(screen.getByLabelText('Report date'), { target: { value: '2026-09-19' } });
+  await waitFor(() =>
+    expect(ReportService.getServiceWiseGTVReport).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        UserMasterId: 42,
+        FromDate: '2026-09-19T00:00:00',
+        ToDate: '2026-09-19T23:59:59',
+      }),
+      expect.any(AbortSignal),
+    ),
+  );
   await waitFor(() =>
     expect(ReportService.adminDashboard).toHaveBeenLastCalledWith(
       { UserMasterId: 42, ReportDate: '2026-09-19T00:00:00' },
@@ -62,6 +85,7 @@ it('does not request report data when no cards are granted', async () => {
   mount({});
   expect(screen.getByText('No dashboard cards are enabled for your account.')).toBeTruthy();
   expect(ReportService.adminDashboard).not.toHaveBeenCalled();
+  expect(ReportService.getServiceWiseGTVReport).not.toHaveBeenCalled();
 });
 it('renders only explicitly granted cards with stable IDs', async () => {
   vi.mocked(ReportService.adminDashboard).mockResolvedValue({
