@@ -1,0 +1,82 @@
+﻿.gtv-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(18px, 3vw, 42px);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.gtv-total {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 14px;
+  color: white;
+  background:
+    radial-gradient(
+      circle at 100% 110%,
+      #ffffff12 25%,
+      transparent 25.4%,
+      transparent 36%,
+      #ffffff12 36.4%,
+      #ffffff12 44%,
+      transparent 44.4%
+    ),
+    linear-gradient(120deg, #123451, #087578);
+}
+.gtv-summary .gtv-total h2 {
+  color: inherit;
+  font-size: 1rem;
+  margin: 0;
+}
+.gtv-total strong {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  max-width: 100%;
+}
+.gtv-total span {
+  background: #ffffff20;
+  border: 1px solid #ffffff42;
+  border-radius: 24px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+}
+.gtv-services {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+.gtv-services h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.gtv-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.93rem;
+}
+.gtv-line b {
+  margin-left: auto;
+}
+.gtv-line small {
+  color: var(--muted);
+  min-width: 4em;
+  text-align: right;
+}
+.gtv-track {
+  margin-top: 6px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  border-radius: 8px;
+}
+.gtv-track div {
+  height: 7px;
+  background: linear-gradient(90deg, var(--primary), #18b8a4);
+  border-radius: inherit;
+}
+@media (max-width: 760px) {
+  .gtv-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

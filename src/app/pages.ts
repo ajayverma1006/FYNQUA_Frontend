@@ -1,5 +1,6 @@
 import type { PageDefinition } from '../core/types';
 export const pages: PageDefinition[] = [
+  { path: '/Dashboard/CashholdingRepost', title: 'Cash holding report', group: 'Reports', component: 'CashholdingRepost', source: 'src/pages/Reports/CashholdingRepost.tsx', operations: [], defaults: {}, columns: [] },
   { path: '/Dashboard/GTVreport', title: 'GTV Report', group: 'Reports', component: 'GTVreport', source: 'src/pages/Reports/GTVreport.tsx', operations: [], defaults: {}, columns: [] },
   { path: '/Dashboard/ServiceLanding', title: 'Services', group: 'Transactions', component: 'ServiceLanding', source: 'src/pages/Transactions/ServiceLanding.tsx', operations: [], defaults: {}, columns: [] },
   { path: '/Dashboard/CodePrefix', title: 'Code prefixes', group: 'Configuration', component: 'CodePrefixPage', source: 'src/pages/Configuration/CodePrefixPage.tsx', operations: [], defaults: {}, columns: [] },

@@ -58,7 +58,13 @@ export interface ServiceWiseGTVReportRequest {
   TxnPlatform?: string | null;
 }
 
+export interface DateWiseAvailableLimitRequest {
+  BalancedDate: string;
+}
+
 export const ReportService = {
+  getDateWiseAvailableLimit: (body: DateWiseAvailableLimitRequest, signal?: AbortSignal) =>
+    request('/Report/GetDateWiseAvailableLimit', { method: 'POST', body, signal }),
   getServiceWiseGTVReport: (body: ServiceWiseGTVReportRequest, signal?: AbortSignal) =>
     request('/Report/GetServiceWiseGTVReport', { method: 'POST', body, signal }),
   getUserMasterListReport: (body: UserMasterListReportRequest, signal?: AbortSignal) =>

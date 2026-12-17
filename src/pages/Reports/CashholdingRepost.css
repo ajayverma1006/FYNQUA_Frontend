@@ -1,0 +1,16 @@
+.cash-holding-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--spacing-sm) var(--spacing-md);
+  width: 100%;
+}
+
+.cash-holding-search label {
+  grid-column: 1 / -1;
+  font-weight: var(--typography-font-weight-semibold);
+}
+
+.cash-holding-search input {
+  min-width: 0;
+  width: 100%;
+}
